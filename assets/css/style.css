@@ -455,3 +455,39 @@ img{max-width:100%;display:block;}
 .faq-item h3{font-family:'Noto Serif KR',serif; font-size:16.5px; margin:0 0 6px; line-height:1.5;}
 .faq-item p{font-size:14.5px; color:var(--ink-soft); margin:0; line-height:1.75;}
 .gallery .faq{max-width:760px;}
+
+/* =========================================================
+   SEO 보강: 모아보기·내부 링크·접근성
+   ========================================================= */
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+main{display:block;}
+
+.foot-collections{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; margin-bottom:14px; font-size:13px;}
+.foot-collections span{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); letter-spacing:.04em;}
+.foot-collections a{border-bottom:1px solid var(--rule);}
+
+.collection-links{margin-top:12px;}
+.collection-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+.collection-card{display:flex; flex-direction:column; gap:6px; padding:18px 20px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-card); transition:transform .15s, border-color .15s;}
+.collection-card:hover{transform:translateY(-2px); border-color:var(--rule);}
+.collection-card b{font-family:'Noto Serif KR',serif; font-size:16px; line-height:1.4;}
+.collection-card span{font-size:12.5px; color:var(--ink-soft); line-height:1.55;}
+
+.collection-intro{max-width:760px;}
+.collection-intro p{margin:0 0 12px; line-height:1.85; color:var(--ink-soft);}
+.collection-intro a{border-bottom:1px solid var(--rule); color:var(--ink);}
+.collection-h2{font-size:22px; margin:8px 0 18px;}
+.collection-body{max-width:760px; margin:48px 0 8px;}
+
+.more-link{margin:22px 0 0; font-size:14px;}
+.more-link a{border-bottom:1px solid var(--rule);}
+.field-list{margin:14px 0 0; font-size:13.5px; line-height:1.7; color:var(--ink-soft);}
+.field-list b{color:var(--ink); font-weight:600;}
+.sample-quote{margin:16px 0 0; padding:12px 16px; border-left:3px solid var(--rule); background:var(--paper-2, #F3EEE3); font-size:14px; line-height:1.75;}
+.sample-quote span{display:block; margin-top:4px; font-size:12.5px; color:var(--ink-soft);}
+
+@media (max-width:640px){
+  .collection-grid{grid-template-columns:1fr;}
+  .collection-card{padding:14px 16px;}
+  .collection-h2{font-size:19px;}
+}
