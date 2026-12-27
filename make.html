@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>독서 카드 만들기: 두 번 고르면 추천 카드 3개 | 카드로</title>
+<meta name="description" content="언제, 무엇을 남길지 두 번만 고르면 어울리는 독서 카드 3개를 추천해요. 소설, 에세이, 독서모임 세트로 여러 장을 한 번에 시작할 수도 있어요.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://cadro-self.vercel.app/make.html">
+<meta name="theme-color" content="#FAF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="카드로">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="독서 카드 만들기: 두 번 고르면 추천 카드 3개 | 카드로">
+<meta property="og:description" content="언제, 무엇을 남길지 두 번만 고르면 어울리는 독서 카드 3개를 추천해요. 소설, 에세이, 독서모임 세트로 여러 장을 한 번에 시작할 수도 있어요.">
+<meta property="og:url" content="https://cadro-self.vercel.app/make.html">
+<meta property="og:image" content="https://cadro-self.vercel.app/assets/images/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="독서 카드 만들기: 두 번 고르면 추천 카드 3개 | 카드로">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="카드로 새 글·템플릿" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=eff780f6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Gowun+Dodum&amp;family=Nanum+Pen+Script&amp;family=Gaegu:wght@400;700&amp;family=Gamja+Flower&amp;display=swap">
+<meta name="naver-site-verification" content="142438a037f4c0785fc2566a6c79eb51b4c4f6fc" />
+</head>
+<body class="has-bottom">
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a href="./" class="brand">카드로 <span class="stamp">CARD·RO</span></a>
+    <nav class="main-nav" aria-label="주요 메뉴"><a href="./">갤러리</a><a href="make.html" aria-current=page>만들기</a><a href="box.html">내 카드</a><a href="articles/">가이드</a><a href="about.html">소개</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="static-page"><div class="wrap"><h1 class="serif">카드 만들기</h1><p class="lead">두 번만 고르면 어울리는 카드 세 개를 찾아 드려요.</p>
+<div class="make-box"><h2>1. 지금 어떤 때인가요?</h2><div class="chip-row"><button type="button" class="chip-btn" data-q="stage" data-v="before" aria-pressed="false">읽기 전</button><button type="button" class="chip-btn" data-q="stage" data-v="during" aria-pressed="false">읽는 중</button><button type="button" class="chip-btn" data-q="stage" data-v="after" aria-pressed="false">읽고 나서</button><button type="button" class="chip-btn" data-q="stage" data-v="recap" aria-pressed="false">돌아보기</button></div><h2>2. 무엇을 남기고 싶나요?</h2><div class="chip-row"><button type="button" class="chip-btn" data-q="kind" data-v="sentence" aria-pressed="false">문장</button><button type="button" class="chip-btn" data-q="kind" data-v="record" aria-pressed="false">숫자·기록</button><button type="button" class="chip-btn" data-q="kind" data-v="review" aria-pressed="false">느낌·평가</button><button type="button" class="chip-btn" data-q="kind" data-v="photo" aria-pressed="false">사진</button><button type="button" class="chip-btn" data-q="kind" data-v="info" aria-pressed="false">책 소개·정리</button></div>
+<div id="recOut" aria-live="polite"></div></div>
+<div class="make-box"><h2>책 정보 (안 적어도 돼요)</h2><p class="hint">적어 두면 어떤 카드를 골라도 제목과 저자가 들어가 있어요.</p>
+<div class="two"><div class="fld"><label for="mkTitle">책 제목</label><input type="text" id="mkTitle" autocomplete="off" maxlength="100"></div><div class="fld"><label for="mkAuthor">저자</label><input type="text" id="mkAuthor" autocomplete="off" maxlength="100"></div></div><div id="mkSearch"></div>
+<div class="fld"><label for="mkText">카드에 넣을 글</label><textarea id="mkText" rows="3" placeholder="예: 오늘 멈춘 문장이나 한 줄 느낌"></textarea></div>
+<button type="button" class="btn" id="cmpGo">40종 카드에 한 번에 넣어 보기</button><p class="hint" id="cmpMsg" role="status"></p><div class="cmp-grid" id="cmpGrid"></div></div>
+<h2 class="serif collection-h2">여러 장 세트로 시작하기</h2><p class="hint">책 종류와 상황에 맞춰 순서를 짜 두었어요. 누르면 편집기에서 바로 이어져요.</p><div class="set-grid"><button type="button" class="set-card" data-set="novel"><span class="fan"><img src="assets/images/templates/book-title.jpg?v=3f414db2" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/character-line.jpg?v=b14d0873" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/after-reading.jpg?v=3f8131e9" alt="" loading="lazy" width="540" height="675"></span><b>소설 세트</b><span>책 소개, 인물의 대사, 읽고 난 마음, 별점</span><em>4장</em></button><button type="button" class="set-card" data-set="essay"><span class="fan"><img src="assets/images/templates/underlined-sentence.jpg?v=de087f0c" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/after-reading.jpg?v=3f8131e9" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/book-definition.jpg?v=b7e4f327" alt="" loading="lazy" width="540" height="675"></span><b>에세이 세트</b><span>밑줄 친 문장, 떠오른 내 이야기, 한 줄 정의</span><em>3장</em></button><button type="button" class="set-card" data-set="growth"><span class="fan"><img src="assets/images/templates/book-keywords.jpg?v=fa8374ca" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/reading-goal.jpg?v=cca266fe" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/recommend-reason.jpg?v=d1ebedc9" alt="" loading="lazy" width="540" height="675"></span><b>자기계발서 세트</b><span>기억할 낱말 셋, 이번 주 행동, 권하는 이유</span><em>3장</em></button><button type="button" class="set-card" data-set="poetry"><span class="fan"><img src="assets/images/templates/next-read.jpg?v=44773a0a" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/midnight-page.jpg?v=7c53a633" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/book-title.jpg?v=3f414db2" alt="" loading="lazy" width="540" height="675"></span><b>시집 세트</b><span>세로로 쓴 한 행, 밤에 읽은 시, 시집 소개</span><em>3장</em></button><button type="button" class="set-card" data-set="nonfiction"><span class="fan"><img src="assets/images/templates/book-definition.jpg?v=b7e4f327" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/book-keywords.jpg?v=fa8374ca" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/one-line-review.jpg?v=92648a35" alt="" loading="lazy" width="540" height="675"></span><b>인문·과학책 세트</b><span>책의 질문, 핵심 개념 셋, 새로 안 것과 모르는 것</span><em>3장</em></button><button type="button" class="set-card" data-set="club"><span class="fan"><img src="assets/images/templates/book-info.jpg?v=2203223a" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/club-question.jpg?v=9778fc3e" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/one-line-review.jpg?v=92648a35" alt="" loading="lazy" width="540" height="675"></span><b>독서모임 세트</b><span>책 정보, 이야기할 질문 셋, 모임 뒤 한줄평</span><em>3장</em></button><button type="button" class="set-card" data-set="month"><span class="fan"><img src="assets/images/templates/monthly-books.jpg?v=a24e2432" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/genre-breakdown.jpg?v=81ebeeaf" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/star-rating.jpg?v=f88ae12d" alt="" loading="lazy" width="540" height="675"></span><b>한 달 결산 세트</b><span>읽은 책 책장, 장르 비율, 가장 좋았던 책, 다음 책</span><em>4장</em></button><button type="button" class="set-card" data-set="school"><span class="fan"><img src="assets/images/templates/book-info.jpg?v=2203223a" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/character-line.jpg?v=b14d0873" alt="" loading="lazy" width="540" height="675"><img src="assets/images/templates/club-question.jpg?v=9778fc3e" alt="" loading="lazy" width="540" height="675"></span><b>학교 발표 세트</b><span>책 정보, 기억에 남는 말, 친구에게 묻는 질문</span><em>3장</em></button></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-collections" aria-label="템플릿 모아보기"><span>템플릿 모아보기</span><a href="collections/before-reading.html">읽기 전</a><a href="collections/during-reading.html">읽는 중</a><a href="collections/after-reading.html">읽고 나서</a><a href="collections/season-photo.html">계절·사진</a><a href="collections/minimal.html">미니멀</a><a href="collections/sentimental.html">감성</a><a href="collections/infographic.html">인포그래픽</a><a href="collections/story.html">스토리 9:16</a></nav>
+    <div class="foot-links"><a href="articles/">독서 가이드</a><a href="challenge.html">7일 챌린지</a><a href="worksheet.html">인쇄용 활동지</a><a href="about.html">사이트 소개</a><a href="contact.html">문의하기</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></div>
+    <div class="foot-meta">© 2026 카드로(cardro). 독서 카드뉴스 템플릿 아카이브.</div>
+  </div>
+</footer>
+<nav class="bottom-nav" aria-label="빠른 메뉴"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/></svg>홈</a><a href="make.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>만들기</a><a href="box.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM7 4h10"/></svg>내 카드</a><a href="articles/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5zM8 12h8M8 16h8"/></svg>가이드</a></nav>
+<script src="assets/js/engine.js?v=fa25eb34" defer></script>
+<script src="assets/js/designs.js?v=ec417d59" defer></script>
+<script src="assets/js/designs-basic.js?v=7c833434" defer></script>
+<script src="assets/js/designs-more.js?v=faab204d" defer></script>
+<script src="assets/js/catalog.js?v=e3ba615f" defer></script>
+<script src="assets/js/store.js?v=3e1b209e" defer></script>
+<script src="assets/js/make.js?v=e59a7e02" defer></script>
+<script src="assets/js/app.js?v=888d49c2" defer></script>
+</body>
+</html>

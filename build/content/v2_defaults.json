@@ -1,0 +1,281 @@
+{
+"underlined-sentence": {
+"label": "UNDERLINED",
+"title": "밑줄을 긋고 나서야, 내 마음을 알았다.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "오늘, 이 문장이 마음에 남았다"
+},
+"book-keywords": {
+"book": "책 제목",
+"author": "저자 이름",
+"k1": "위로",
+"d1": "조용히 건네는 다정함",
+"k2": "기록",
+"d2": "남겨야 오래 남는 마음",
+"k3": "용기",
+"d3": "한 걸음만 더 가보는 힘",
+"summary": "읽고 나면 하루가 조금 부드러워지는 책"
+},
+"midnight-page": {
+"label": "MIDNIGHT PAGE",
+"time": "오늘 밤, 한 페이지",
+"title": "모두가 잠든 밤, 한 페이지만 더.",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"genre-breakdown": {
+"label": "BOOK CARD",
+"title": "이달의 장르 분포",
+"i1l": "소설",
+"i1d": "40% · 4권",
+"i2l": "에세이",
+"i2d": "35% · 3권",
+"i3l": "인문",
+"i3d": "25% · 2권",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"star-rating": {
+"label": "MY RATING",
+"title": "별 넷, 천천히 오래 남는 책.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "★ ★ ★ ★ ☆"
+},
+"reread-sentence": {
+"label": "READ AGAIN",
+"title": "몇 번을 읽어도 같은 자리에서 멈추게 되는 문장.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "오늘, 이 문장이 마음에 남았다"
+},
+"rainy-day-sentence": {
+"label": "RAINY DAY",
+"weather": "11월 2일 · 종일 비",
+"title": "비가 오는 날엔, 천천히 읽는 문장이 어울린다.",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"one-line-review": {
+"label": "BOOK CARD",
+"title": "한 줄로 남기는 평",
+"i1l": "좋았던 점",
+"i1d": "몰입감 있는 전개",
+"i2l": "아쉬운 점",
+"i2d": "중반부가 조금 느림",
+"i3l": "추천 대상",
+"i3d": "차분히 읽고 싶은 분",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"character-line": {
+"label": "A LINE FROM THE STORY",
+"title": "“괜찮아, 천천히 가도 돼.”",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "오늘, 이 문장이 마음에 남았다"
+},
+"next-read": {
+"label": "UP NEXT",
+"title": "다음 책은 아껴서, 천천히 읽어야지.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": ""
+},
+"minimal-story": {
+"label": "TODAY'S SENTENCE",
+"title": "오늘의 문장 하나가, 하루를 조금 다르게 만든다.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": ""
+},
+"reading-reason": {
+"label": "WHY THIS BOOK",
+"title": "삶이 조금 어지러워서, 천천히 읽을 책이 필요했다.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": ""
+},
+"finish-date": {
+"book": "책 제목",
+"author": "저자 이름",
+"startDate": "2026. 10. 12.",
+"endDate": "2026. 11. 02.",
+"title": "천천히 읽었고, 오래 남을 책이었다.",
+"stamp": "완독"
+},
+"monthly-books": {
+"month": "11월",
+"books": "첫 번째 책\n두 번째 책\n세 번째 책\n네 번째 책\n다섯 번째 책",
+"caption": "다음 달에도 한 권씩, 천천히"
+},
+"after-reading": {
+"label": "AFTER READING",
+"title": "책을 덮고도 한참 동안 창밖을 바라봤다.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "오늘, 이 문장이 마음에 남았다"
+},
+"reading-time": {
+"label": "BOOK CARD",
+"title": "독서 시간 기록",
+"i1l": "오늘",
+"i1d": "45분",
+"i2l": "이번 주",
+"i2d": "4시간 20분",
+"i3l": "이번 달",
+"i3d": "18시간",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"infographic-story": {
+"label": "BOOK CARD",
+"title": "이 책의 키워드 3",
+"i1l": "위로",
+"i1d": "조용히 건네는 다정함",
+"i2l": "기록",
+"i2d": "남겨야 오래 남는 마음",
+"i3l": "용기",
+"i3d": "한 걸음 더 가보는 힘",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"farewell-book": {
+"label": "FAREWELL",
+"title": "마지막 페이지를 덮는 일은 늘 작은 이별 같다.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "오늘, 이 문장이 마음에 남았다"
+},
+"today-sentence": {
+"title": "오늘 읽은 한 문장이, 내일의 나를 조금 바꿔놓는다.",
+"book": "책 제목",
+"author": "저자 이름",
+"date": ""
+},
+"reading-place": {
+"label": "TODAY'S SPOT",
+"title": "창가 자리, 따뜻한 커피, 한 챕터.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": ""
+},
+"book-definition": {
+"label": "IN ONE LINE",
+"title": "이 책을 한 줄로 말하면, 조용한 위로다.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": ""
+},
+"book-quote": {
+"label": "QUOTE",
+"title": "좋은 문장은 오래 걸어서 우리에게 도착한다.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "오늘, 이 문장이 마음에 남았다"
+},
+"before-reading": {
+"label": "BEFORE READING",
+"title": "이번 책은 어떤 마음으로 만나게 될까.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "첫 페이지를 펼치기 전에"
+},
+"author-intro": {
+"label": "ABOUT THE AUTHOR",
+"title": "평범한 일상을 섬세하게 기록하는 사람.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "대표작을 함께 적어보세요"
+},
+"book-title": {
+"label": "NOW READING",
+"title": "조용한 문장들",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": ""
+},
+"sentimental-story": {
+"label": "TODAY'S PHRASE",
+"title": "마음에 남은 구절을, 오늘의 이야기로.",
+"book": "책 제목",
+"author": "저자 이름",
+"caption": "오늘, 이 문장이 마음에 남았다"
+},
+"recommend-reason": {
+"label": "BOOK CARD",
+"title": "이 책을 추천하는 이유",
+"i1l": "이유 1",
+"i1d": "문장이 쉽고 담백해요",
+"i2l": "이유 2",
+"i2d": "읽고 나면 오래 남아요",
+"i3l": "이유 3",
+"i3d": "선물하기에도 좋아요",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"book-vs-book": {
+"label": "BOOK CARD",
+"title": "두 책을 비교하면",
+"i1l": "A 책",
+"i1d": "문장이 아름다워요",
+"i2l": "B 책",
+"i2d": "구성이 탄탄해요",
+"i3l": "내 선택",
+"i3d": "지금은 A, 다음엔 B",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"reading-goal": {
+"title": "나의 독서 목표",
+"period": "2026",
+"goalCount": "12",
+"unit": "권",
+"goal1": "✓ 한 달에 한 권은 소설 읽기",
+"goal2": "✓ 자기 전 10분 독서",
+"goal3": "매일 한 문장 기록하기",
+"goal4": "독서모임 한 번 참여하기",
+"goal5": "읽은 책 서평 남기기",
+"caption": "올해도 천천히, 꾸준히"
+},
+"reading-progress": {
+"book": "책 제목",
+"author": "저자 이름",
+"percent": "62",
+"pagesRead": "186",
+"pagesTotal": "300",
+"streak": "5",
+"caption": "하루 30쪽씩, 4일이면 완독이에요"
+},
+"impressive-phrase": {
+"label": "마음에 남은 문장",
+"title": "마음에 오래 남는 문장은, 조용히 곁에 머문다.",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"book-info": {
+"label": "BOOK CARD",
+"title": "책 기본 정보",
+"i1l": "저자",
+"i1d": "저자 이름",
+"i2l": "출판사",
+"i2d": "출판사 이름",
+"i3l": "분량",
+"i3d": "300쪽 · 약 6시간",
+"book": "책 제목",
+"author": "저자 이름"
+},
+"today-pages": {
+"label": "BOOK CARD",
+"title": "오늘의 독서 기록",
+"i1l": "읽은 쪽수",
+"i1d": "42쪽",
+"i2l": "읽은 시간",
+"i2d": "1시간 10분",
+"i3l": "남은 쪽수",
+"i3d": "138쪽",
+"book": "책 제목",
+"author": "저자 이름"
+}
+}

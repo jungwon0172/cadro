@@ -56,6 +56,28 @@
   function luma(c) { var v = hex(c); return (0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]) / 255; }
   function isDark(c) { return luma(c) < 0.45; }
 
+  function relLum(c) {
+    var v = hex(c).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function contrast(a, b) { var x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  // 배경 위에서 읽히는 색이 될 때까지 진하게(어두운 배경이면 밝게) 조정한다
+  function readable(c, bg, min) {
+    var to = relLum(bg) > 0.22 ? "#000000" : "#FFFFFF", t = 0, out = c;
+    while (contrast(out, bg) < (min || 4.5) && t < 1) { t += 0.04; out = mix(c, to, t); }
+    return out;
+  }
+  // 배경색과 포인트색만으로 나머지 색을 만든다
+  function makePalette(bg, accent) {
+    var dark = relLum(bg) <= 0.22, ink = readable(mix(accent, dark ? "#FFFFFF" : "#1A1614", 0.82), bg, 8);
+    return { label: "내 색", bg: bg, ink: ink, accent: accent, soft: mix(ink, bg, 0.35) };
+  }
+  function tuned(P) {
+    var o = {}, k; for (k in P) o[k] = P[k];
+    o.soft = readable(P.soft, P.bg, 5); o.accentText = readable(P.accent, P.bg, 4.6);
+    return o;
+  }
+
   /* ---------- 폰트 ---------- */
   var SANS = '"Noto Sans KR","Gowun Dodum",sans-serif';
   var SERIF = '"Noto Serif KR","Gowun Batang",serif';
@@ -115,7 +137,10 @@
       var lines = wrapLines(ctx, text, maxW);
       var lh = px * f.lh;
       res = { lines: lines, px: px, lh: lh, h: lines.length * lh };
-      if (res.h <= maxH || s <= min) return res;
+      if (res.h <= maxH || s <= min) {
+        if (ctx.__log && s < size * 0.62) ctx.__log.tight = true;
+        return res;
+      }
       s -= 2;
     }
   }
@@ -137,12 +162,39 @@
     for (var i = 0; i < fit.lines.length; i++) ctx.fillText(fit.lines[i], x, y + fit.lh * (i + 0.5));
   }
   function spaced(ctx, text, x, y, gap, align) {
+    text = String(text); if (!text) return;
     var chars = Array.from(String(text)), ws = chars.map(function (c) { return ctx.measureText(c).width; });
     var total = ws.reduce(function (a, b) { return a + b; }, 0) + gap * Math.max(0, chars.length - 1);
     var sx = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
     ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    var log = ctx.__log; ctx.__log = null;
+    if (log) logBox(ctx, log, { t: text }, sx, y - 24, total, 48);
     chars.forEach(function (c, i) { ctx.fillText(c, sx, y); sx += ws[i] + gap; });
+    ctx.__log = log;
   }
+  // 편집기: 화면에 그린 글자·사진의 자리를 기억해 두면, 카드를 눌러 그 칸을 바로 고칠 수 있다
+  function logBox(ctx, log, item, x, y, w, h) {
+    var m = ctx.getTransform(), xs = [], ys = [];
+    [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].forEach(function (p) {
+      xs.push(m.a * p[0] + m.c * p[1] + m.e); ys.push(m.b * p[0] + m.d * p[1] + m.f);
+    });
+    item.x = Math.min.apply(0, xs); item.y = Math.min.apply(0, ys);
+    item.w = Math.max.apply(0, xs) - item.x; item.h = Math.max.apply(0, ys) - item.y;
+    log.push(item);
+  }
+  function watch(ctx) {
+    if (ctx.__watched) return; ctx.__watched = true;
+    var orig = ctx.fillText;
+    ctx.fillText = function (s, x, y) {
+      if (ctx.__log && String(s).trim()) {
+        var w = ctx.measureText(s).width, px = parseFloat((/([\d.]+)px/.exec(ctx.font) || [0, 30])[1]);
+        var lx = ctx.textAlign === "center" ? x - w / 2 : ctx.textAlign === "right" ? x - w : x;
+        logBox(ctx, ctx.__log, { t: String(s) }, lx, y - px * 0.7, w, px * 1.4);
+      }
+      orig.call(ctx, s, x, y);
+    };
+  }
+
   function tget(spec) {
     return function (k, d) {
       var v = spec.text ? spec.text[k] : undefined;
@@ -151,10 +203,19 @@
   }
   function signature(t) {
     var a = t("author"), b = t("book");
-    if (a && b) return "— " + a + ", 『" + b + "』";
-    if (b) return "『" + b + "』";
-    if (a) return "— " + a;
-    return "";
+    var pg = t("page"), p = pg ? " " + pg.replace(/쪽$/, "") + "쪽" : "";
+    if (a && b) return "— " + a + ", 『" + b + "』" + p;
+    if (b) return "『" + b + "』" + p;
+    if (a) return "— " + a + p;
+    return pg ? "—" + p : "";
+  }
+  // 문장 아래 붙는 '내 생각 한 줄'
+  function thought(ctx, spec, text, x, y, maxW, color, align) {
+    var s = 36; ctx.font = disp(spec, s, false);
+    while (ctx.measureText(text).width > maxW && s > 22) { s -= 1; ctx.font = disp(spec, s, false); }
+    var out = text;
+    while (out.length > 1 && ctx.measureText(out).width > maxW) out = out.slice(0, -2) + "…";
+    ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(out, x, y);
   }
   function todayStr() {
     var d = new Date(), wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
@@ -350,13 +411,16 @@
   }
 
   /* ---------- 사진 ---------- */
+  // zoom 은 숫자이거나 { z: 확대, x: -1~1, y: -1~1 } (끌어서 옮긴 위치)
   function drawCover(ctx, img, x, y, w, h, zoom) {
+    var pos = zoom && typeof zoom === "object" ? zoom : { z: zoom, x: 0, y: 0 };
     var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     if (!iw || !ih) return;
-    var s = Math.max(w / iw, h / ih) * (zoom || 1), dw = iw * s, dh = ih * s;
+    var s = Math.max(w / iw, h / ih) * (pos.z || 1), dw = iw * s, dh = ih * s;
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    ctx.drawImage(img, x + (w - dw) / 2 * (1 - (pos.x || 0)), y + (h - dh) / 2 * (1 - (pos.y || 0)), dw, dh);
+    if (ctx.__log) logBox(ctx, ctx.__log, { photo: true, rx: dw - w, ry: dh - h }, x, y, w, h);
     ctx.restore();
   }
   function polaroid(ctx, spec, cx, cy, w, h, rot, caption, font) {
@@ -394,7 +458,7 @@
   function finish(ctx, spec, res) {
     var W = spec.w, H = spec.h, P = spec.palette;
     var onDark = res && res.dark != null ? res.dark : isDark(P.bg);
-    var col = onDark ? "rgba(255,255,255,0.55)" : rgba(P.ink, 0.45);
+    var col = onDark ? "rgba(255,255,255,0.72)" : rgba(P.ink, 0.62);
     ctx.save();
     ctx.textBaseline = "middle";
     if (spec.watermark) {
@@ -418,22 +482,44 @@
   var E = {
     designs: {},
     setEnv: function (e) { for (var k in e) env[k] = e[k]; },
-    render: function (ctx, spec) {
+    flex: {},      // 세로 길이에 맞춰 스스로 배치하는 디자인
+    log: null,     // 마지막 미리보기에서 그린 글자·사진 자리
+    render: function (ctx, spec, wantLog) {
+      if (wantLog) watch(ctx);
+      ctx.__log = wantLog ? [] : null;
+      var s = {}, k; for (k in spec) s[k] = spec[k];
+      s.palette = tuned(spec.palette);
       ctx.save();
-      ctx.clearRect(0, 0, spec.w, spec.h);
+      ctx.clearRect(0, 0, s.w, s.h);
       ctx.lineJoin = "round"; ctx.lineCap = "round";
-      var fn = E.designs[spec.design] || E.designs.basicMinimal;
-      var res = fn(ctx, spec) || {};
+      var fn = E.designs[s.design] || E.designs.basicMinimal, res, base = 1350;
+      if (E.flex[s.design] || s.h === base) res = fn(ctx, s) || {};
+      else {
+        // 4:5 전용 디자인은 같은 색 배경 위에 카드를 얹어 비율을 바꾼다
+        var P = s.palette, dark = isDark(P.bg), sc = Math.min((s.w - 90) / s.w, (s.h - 170) / base);
+        ctx.fillStyle = mix(P.bg, dark ? "#000000" : P.accent, dark ? 0.3 : 0.16); ctx.fillRect(0, 0, s.w, s.h);
+        blob(ctx, s.w * 0.1, s.h * 0.1, 620, P.accent, 0.2); blob(ctx, s.w * 0.95, s.h * 0.92, 700, P.accent, 0.22);
+        paper(ctx, s.w, s.h, dark, 0.7);
+        ctx.save();
+        ctx.translate((s.w - s.w * sc) / 2, (s.h - base * sc) / 2 - 20); ctx.scale(sc, sc);
+        shadowOn(ctx, 40, 18, 0.35); ctx.fillStyle = P.bg; ctx.fillRect(0, 0, s.w, base); shadowOff(ctx);
+        ctx.beginPath(); ctx.rect(0, 0, s.w, base); ctx.clip();
+        var c = {}; for (k in s) c[k] = s[k]; c.h = base;
+        fn(ctx, c); shadowOff(ctx); ctx.restore();
+        res = { dark: dark };
+      }
       shadowOff(ctx);
       ctx.globalAlpha = 1;
-      finish(ctx, spec, res);
+      finish(ctx, s, res);
       ctx.restore();
+      E.log = ctx.__log; ctx.__log = null;
     },
+    makePalette: makePalette, contrast: contrast,
     h: {
-      hash: hash, rng: rng, clamp: clamp, rgba: rgba, mix: mix, luma: luma, isDark: isDark,
+      hash: hash, rng: rng, readable: readable, clamp: clamp, rgba: rgba, mix: mix, luma: luma, isDark: isDark,
       sans: sans, serif: serif, fontStr: fontStr, disp: disp,
       wrapLines: wrapLines, fitMain: fitMain, fitFixed: fitFixed, drawBlock: drawBlock, spaced: spaced,
-      tget: tget, signature: signature, todayStr: todayStr,
+      tget: tget, thought: thought, signature: signature, todayStr: todayStr,
       roundRectPath: roundRectPath, handLine: handLine, handRect: handRect, handCircle: handCircle,
       paper: paper, blob: blob, shadowOn: shadowOn, shadowOff: shadowOff,
       ribbon: ribbon, tape: tape, leaf: leaf, branch: branch, flower: flower, sparkle: sparkle, heart: heart,

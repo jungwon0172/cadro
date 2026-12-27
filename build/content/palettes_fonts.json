@@ -1,0 +1,120 @@
+{
+ "palettes": {
+  "cream": {
+   "label": "크림",
+   "bg": "#F5EEDF",
+   "ink": "#2B2723",
+   "accent": "#B5543C",
+   "soft": "#8C8272"
+  },
+  "blush": {
+   "label": "블러시",
+   "bg": "#F8E6E1",
+   "ink": "#4A2F2B",
+   "accent": "#C4685A",
+   "soft": "#A9847D"
+  },
+  "sage": {
+   "label": "세이지",
+   "bg": "#E6ECDD",
+   "ink": "#28372B",
+   "accent": "#5C7F58",
+   "soft": "#7B8D76"
+  },
+  "lavender": {
+   "label": "라벤더",
+   "bg": "#EAE6F3",
+   "ink": "#2E2944",
+   "accent": "#7860B3",
+   "soft": "#8C85A5"
+  },
+  "sky": {
+   "label": "스카이",
+   "bg": "#E4EEF3",
+   "ink": "#1E3A4C",
+   "accent": "#2E7CA3",
+   "soft": "#7894A4"
+  },
+  "midnight": {
+   "label": "미드나잇",
+   "bg": "#1E2440",
+   "ink": "#F2EAD8",
+   "accent": "#E9C46A",
+   "soft": "#9EA4C0"
+  },
+  "mono": {
+   "label": "모노",
+   "bg": "#F1F1EE",
+   "ink": "#1D1D1D",
+   "accent": "#1D1D1D",
+   "soft": "#8A8A86"
+  }
+ },
+ "paletteOrder": [
+  "cream",
+  "blush",
+  "sage",
+  "lavender",
+  "sky",
+  "midnight",
+  "mono"
+ ],
+ "fonts": {
+  "gowun-batang": {
+   "label": "고운바탕 (명조)",
+   "family": "\"Gowun Batang\",\"Noto Serif KR\",serif",
+   "weight": 400,
+   "boldWeight": 700,
+   "scale": 1.0,
+   "lh": 1.55
+  },
+  "noto-serif": {
+   "label": "Noto 명조",
+   "family": "\"Noto Serif KR\",\"Gowun Batang\",serif",
+   "weight": 500,
+   "boldWeight": 700,
+   "scale": 0.96,
+   "lh": 1.55
+  },
+  "gowun-dodum": {
+   "label": "고운돋움 (고딕)",
+   "family": "\"Gowun Dodum\",\"Noto Sans KR\",sans-serif",
+   "weight": 400,
+   "boldWeight": 400,
+   "scale": 1.0,
+   "lh": 1.5
+  },
+  "pen": {
+   "label": "나눔펜 (손글씨)",
+   "family": "\"Nanum Pen Script\",\"Gaegu\",cursive",
+   "weight": 400,
+   "boldWeight": 400,
+   "scale": 1.32,
+   "lh": 1.32
+  },
+  "gaegu": {
+   "label": "개구 (손글씨)",
+   "family": "\"Gaegu\",\"Nanum Pen Script\",cursive",
+   "weight": 400,
+   "boldWeight": 700,
+   "scale": 1.12,
+   "lh": 1.4
+  },
+  "gamja": {
+   "label": "감자꽃 (손글씨)",
+   "family": "\"Gamja Flower\",\"Gaegu\",cursive",
+   "weight": 400,
+   "boldWeight": 400,
+   "scale": 1.16,
+   "lh": 1.4
+  }
+ },
+ "fontOrder": [
+  "gowun-batang",
+  "noto-serif",
+  "gowun-dodum",
+  "pen",
+  "gaegu",
+  "gamja"
+ ]
+}

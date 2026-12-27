@@ -16,6 +16,8 @@
     return s;
   }
 
+  E.flex.basicMinimal = E.flex.basicSentimental = E.flex.basicInfographic = true;
+
   /* ---------- 미니멀 기본 ---------- */
   D.basicMinimal = function (ctx, spec) {
     var W = spec.w, H = spec.h, P = spec.palette, t = h.tget(spec), r = h.rng(spec.seed + "bm"), v = spec.variant || 0, cx = W / 2;
@@ -35,30 +37,31 @@
       });
     } else {
       ctx.fillStyle = P.accent; ctx.fillRect(96, 130, 8, H - 260);
-      ctx.fillStyle = h.rgba(P.accent, 0.18); ctx.font = h.serif(300, 700); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("\u201C", 130, 330);
+      ctx.fillStyle = h.rgba(P.accent, spec.photo ? 0 : 0.18); ctx.font = h.serif(300, 700); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("\u201C", 130, Math.round(H * 0.125) + 161);
     }
     var labelY = Math.round(H * 0.125), tx = left ? 150 : cx, ta = left ? "left" : "center";
     ctx.textBaseline = "middle"; ctx.fillStyle = P.soft; ctx.font = h.sans(25, 500);
-    h.spaced(ctx, t("label", "READING NOTE"), tx, labelY, 6, ta);
+    h.spaced(ctx, t("label", ""), tx, labelY, 6, ta);
     ctx.strokeStyle = h.rgba(P.accent, 0.85); ctx.lineWidth = 3;
-    h.handLine(ctx, left ? 150 : cx - 40, labelY + 38, left ? 230 : cx + 40, labelY + 38, r, 2);
+    if (t("label")) h.handLine(ctx, left ? 150 : cx - 40, labelY + 38, left ? 230 : cx + 40, labelY + 38, r, 2);
 
     var hasPhoto = !!spec.photo, top = labelY + 90;
     if (hasPhoto) {
-      var pw = 250, ph = 340, px = left ? 150 : cx - pw / 2;
+      var wide = left && H > 1200, pw = wide ? 480 : 250, ph = wide ? 440 : 340, px = left ? 150 : cx - pw / 2;
       h.coverFrame(ctx, spec, px, top, pw, ph, -0.02);
       h.tape(ctx, px + pw / 2, top + 4, 110, 36, 0.05, P.accent, 0.5);
       top += ph + 50;
     } else top += 20;
-    var bottom = H - 300, maxW = left ? W - 150 - 120 : W - 2 * (m + 76);
-    var fit = h.fitMain(ctx, spec, t("title", "문장을 입력해 보세요"), maxW, bottom - top, H > 1500 ? 84 : 68, 32, false);
+    var tht = t("thought"), bottom = H - (tht ? 356 : 300), maxW = left ? W - 150 - 120 : W - 2 * (m + 76);
+    var fit = h.fitMain(ctx, spec, t("title", ""), maxW, bottom - top, H > 1500 ? 84 : 68, 32, false);
     var y0 = top + Math.max(0, (bottom - top - fit.h) / 2);
     ctx.fillStyle = P.ink; ctx.font = h.fontStr(spec.font, fit.px, false);
     h.drawBlock(ctx, fit, left ? 150 : cx, y0, ta);
     var sig = h.signature(t);
     if (sig) { ctx.fillStyle = P.soft; ctx.font = h.disp(spec, 31, false); ctx.textAlign = ta; ctx.fillText(sig, left ? 150 : cx, y0 + fit.h + 62); }
+    if (tht) h.thought(ctx, spec, tht, left ? 150 : cx, H - 226, W - 300, h.rgba(P.ink, 0.88), ta);
     var cap = t("caption");
-    if (cap) { ctx.fillStyle = h.rgba(P.ink, 0.6); ctx.font = h.sans(27, 400); ctx.textAlign = ta; ctx.fillText(cap, left ? 150 : cx, H - 168); }
+    if (cap) { ctx.fillStyle = h.rgba(P.ink, 0.72); ctx.font = h.sans(27, 400); ctx.textAlign = ta; ctx.fillText(cap, left ? 150 : cx, H - 168); }
     if (v === 0) h.sparkle(ctx, cx, H - 118, 13, P.accent, 0.85);
     return { dark: dark };
   };
@@ -75,7 +78,7 @@
     var lc = h.mix("#6F9272", P.accent, 0.12);
     ctx.textBaseline = "middle";
     var labelY = Math.round(H * 0.13), label = t("label");
-    var textL = 150, textR = W - 150, top = Math.round(H * 0.22), bottom = H - 300;
+    var textL = 150, textR = W - 150, top = Math.round(H * 0.22), tht = t("thought"), bottom = H - (tht ? 356 : 300);
 
     if (v === 0) {
       ctx.fillStyle = h.rgba(P.accent, 0.8); ctx.font = h.serif(190, 700); ctx.textAlign = "left";
@@ -91,7 +94,7 @@
       for (i = 1; i < Math.floor(nh / 66); i++) { ctx.beginPath(); ctx.moveTo(-nw / 2 + 40, -nh / 2 + i * 66 + 40); ctx.lineTo(nw / 2 - 40, -nh / 2 + i * 66 + 40); ctx.stroke(); }
       ctx.restore();
       h.tape(ctx, cx, ncy - nh / 2 - 2, 240, 62, 0.04, P.accent, 0.58);
-      textL = 190; textR = W - 190; top = Math.round(ncy - nh / 2 + 110); bottom = Math.round(ncy + nh / 2 - 130);
+      textL = 190; textR = W - 190; top = Math.round(ncy - nh / 2 + 110); bottom = Math.round(ncy + nh / 2 - (tht ? 190 : 130));
     } else {
       h.branch(ctx, -30, 120, 400, 0.6, lc, spec.seed + "l1");
       h.branch(ctx, W + 30, H - 80, 400, -2.55, lc, spec.seed + "l2");
@@ -109,13 +112,14 @@
       ctx.strokeStyle = h.rgba(P.accent, 0.85); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, py, pr + 12, 0, PI * 2); ctx.stroke();
       top = py + pr + 50;
     }
-    var fit = h.fitMain(ctx, spec, t("title", "마음에 남은 문장을 적어보세요"), textR - textL, bottom - top, H > 1500 ? 82 : 64, 32, false);
+    var fit = h.fitMain(ctx, spec, t("title", ""), textR - textL, bottom - top, H > 1500 ? 82 : 64, 32, false);
     var y0 = top + Math.max(0, (bottom - top - fit.h) / 2);
     ctx.fillStyle = P.ink; ctx.font = h.fontStr(spec.font, fit.px, false); h.drawBlock(ctx, fit, cx, y0, "center");
     var sig = h.signature(t);
     if (sig) { ctx.fillStyle = P.soft; ctx.font = h.disp(spec, 31, false); ctx.textAlign = "center"; ctx.fillText(sig, cx, y0 + fit.h + 64); }
+    if (tht) h.thought(ctx, spec, tht, cx, v === 1 ? H / 2 - 20 + (H - 440) / 2 - 60 : H - 232, textR - textL, h.rgba(P.ink, 0.88), "center");
     var cap = t("caption");
-    if (cap) { ctx.fillStyle = h.rgba(P.accent, 0.95); ctx.font = h.disp(spec, 34, false); ctx.textAlign = "center"; ctx.fillText(cap, cx, H - 170); }
+    if (cap) { ctx.fillStyle = P.accentText; ctx.font = h.disp(spec, 34, false); ctx.textAlign = "center"; ctx.fillText(cap, cx, H - 170); }
     return { dark: dark };
   };
 
@@ -127,16 +131,16 @@
     ctx.fillStyle = h.rgba(P.ink, 0.1);
     for (y = 40; y < H; y += 36) for (x = 40; x < W; x += 36) { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, PI * 2); ctx.fill(); }
     h.paper(ctx, W, H, dark, 0.55);
-    ctx.fillStyle = P.accent; ctx.fillRect(0, 0, W, 150);
-    ctx.textBaseline = "middle"; ctx.fillStyle = onColor(P.accent); ctx.font = h.sans(34, 700); ctx.textAlign = "left";
-    h.spaced(ctx, t("label", "BOOK CARD"), 70, 75, 5, "left");
+    var tall = H > 1500, bar = tall ? 290 : 150; ctx.fillStyle = P.accent; ctx.fillRect(0, 0, W, bar);
+    ctx.textBaseline = "middle"; ctx.fillStyle = onColor(P.accent); ctx.font = h.sans(tall ? 42 : 34, 700); ctx.textAlign = "left";
+    h.spaced(ctx, t("label", ""), tall ? 84 : 70, tall ? 225 : 75, 5, "left");
     var hasPhoto = !!spec.photo;
-    if (hasPhoto) h.coverFrame(ctx, spec, W - 70 - 120, 36, 120, 170, 0.04);
-    var titleTop = 200, fit = h.fitMain(ctx, spec, t("title", "제목을 입력해 보세요"), W - 160, 190, 64, 34, true);
+    if (hasPhoto) h.coverFrame(ctx, spec, W - 70 - 120, tall ? 176 : 36, 120, 170, 0.04);
+    var titleTop = tall ? 390 : 200, fit = h.fitMain(ctx, spec, t("title", ""), W - 160, tall ? 240 : 190, tall ? 90 : 64, 34, true);
     ctx.fillStyle = P.ink; ctx.font = h.fontStr(spec.font, fit.px, true); h.drawBlock(ctx, fit, cx, titleTop, "center");
-    var startY = Math.max(titleTop + fit.h + 50, Math.round(H * 0.3)), bh = 200, gap = 30, shapes = ["circle", "square", "triangle"];
+    var startY = Math.max(titleTop + fit.h + 50, Math.round(H * (tall ? 0.31 : 0.3))), gap = H < 1200 ? 20 : 30, bh = Math.min(tall ? 300 : 200, Math.floor((H - 190 - startY - gap * 2) / 3)), shapes = ["circle", "square", "triangle"];
     for (i = 0; i < 3; i++) {
-      var by = startY + i * (bh + gap), lab = t("i" + (i + 1) + "l", "항목 " + (i + 1)), desc = t("i" + (i + 1) + "d");
+      var by = startY + i * (bh + gap), lab = t("i" + (i + 1) + "l", ""), desc = t("i" + (i + 1) + "d");
       ctx.save(); h.shadowOn(ctx, 18, 6, 0.12);
       h.roundRectPath(ctx, 80, by, W - 160, bh, 26); ctx.fillStyle = cardBg; ctx.fill(); h.shadowOff(ctx);
       ctx.strokeStyle = h.rgba(P.ink, 0.1); ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
@@ -152,13 +156,13 @@
         if (i < 2) { ctx.setLineDash([6, 8]); ctx.strokeStyle = h.rgba(P.accent, 0.5); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ix, iy + 52); ctx.lineTo(ix, iy + bh + gap - 52); ctx.stroke(); ctx.setLineDash([]); }
       }
       ctx.textAlign = "left";
-      var ls = fitOne(ctx, function (s) { return h.disp(spec, s, true); }, lab, W - 160 - 200 - 40, 48, 28);
-      ctx.fillStyle = P.accent; ctx.font = h.disp(spec, ls, true); ctx.fillText(lab, 260, by + 72);
-      var ds = fitOne(ctx, function (s) { return h.sans(s, 400); }, desc, W - 160 - 200 - 40, 32, 20);
-      ctx.fillStyle = P.soft; ctx.font = h.sans(ds, 400); ctx.fillText(desc, 260, by + 134);
+      var ls = fitOne(ctx, function (s) { return h.disp(spec, s, true); }, lab, W - 160 - 200 - 40, tall ? 68 : 48, 28);
+      ctx.fillStyle = P.accentText; ctx.font = h.disp(spec, ls, true); ctx.fillText(lab, 260, by + bh * 0.36);
+      var ds = fitOne(ctx, function (s) { return h.sans(s, 400); }, desc, W - 160 - 200 - 40, tall ? 44 : 32, 20);
+      ctx.fillStyle = P.soft; ctx.font = h.sans(ds, 400); ctx.fillText(desc, 260, by + bh * 0.68);
     }
     var sig = h.signature(t);
-    if (sig) { ctx.fillStyle = P.soft; ctx.font = h.disp(spec, 30, false); ctx.textAlign = "center"; ctx.fillText(sig, cx, startY + 3 * bh + 2 * gap + 66); }
+    if (sig) { ctx.fillStyle = P.soft; ctx.font = h.disp(spec, tall ? 40 : 30, false); ctx.textAlign = "center"; ctx.fillText(sig, cx, startY + 3 * bh + 2 * gap + 66); }
     return { dark: dark };
   };
 });

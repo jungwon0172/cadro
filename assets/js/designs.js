@@ -38,7 +38,7 @@
 
     ctx.textBaseline = "middle"; ctx.textAlign = "center";
     ctx.fillStyle = P.soft; ctx.font = h.sans(24, 500);
-    h.spaced(ctx, "TODAY'S SENTENCE", cx, 190, 6, "center");
+    h.spaced(ctx, "오늘의 문장", cx, 190, 6, "center");
     ctx.fillStyle = h.rgba(P.ink, 0.55); ctx.font = h.sans(22, 400); ctx.textAlign = "center";
     ctx.fillText(t("date") || h.todayStr(), cx, 236);
     ctx.strokeStyle = h.rgba(P.accent, 0.85); ctx.lineWidth = 3; h.handLine(ctx, cx - 46, 282, cx + 46, 282, r, 2);
@@ -48,7 +48,7 @@
     ctx.fillStyle = h.rgba(P.accent, 0.85); ctx.font = h.serif(150, 700); ctx.textAlign = "center";
     ctx.fillText("\u201C", cx, top + 40);
     var areaTop = top + 100, areaH = bottom - areaTop;
-    var fit = h.fitMain(ctx, spec, t("title", "문장을 입력해 보세요"), W - 300, areaH, 68, 34, false);
+    var fit = h.fitMain(ctx, spec, t("title", ""), W - 300, areaH, 68, 34, false);
     var y0 = areaTop + (areaH - fit.h) * 0.3;
     ctx.fillStyle = P.ink; ctx.font = h.fontStr(spec.font, fit.px, false);
     h.drawBlock(ctx, fit, cx, y0, "center");
@@ -60,14 +60,16 @@
       ctx.textAlign = "center"; ctx.fillText(sig, cx, yEnd + 94);
     }
     if (hasPhoto) {
-      h.polaroid(ctx, spec, cx, 1030, 340, 400, -0.04, "");
-      h.tape(ctx, cx + 10, 842, 130, 40, 0.05, P.accent, 0.5);
+      var up = t("thought") ? 34 : 0;
+      h.polaroid(ctx, spec, cx, 1030 - up, 340 - up, 400 - up, -0.04, "");
+      h.tape(ctx, cx + 10, 842 - up / 2, 130, 40, 0.05, P.accent, 0.5);
     } else {
       var lc = leafColor(P);
       h.branch(ctx, cx - 20, 1140, 150, PI + 0.25, lc, spec.seed + "s1");
       h.branch(ctx, cx + 20, 1140, 150, -0.25, lc, spec.seed + "s2");
       h.sparkle(ctx, cx, 1140, 14, P.accent, 0.9);
     }
+    if (t("thought")) h.thought(ctx, spec, t("thought"), cx, 1212, W - 260, h.rgba(P.ink, 0.86), "center");
     return { dark: h.isDark(P.bg) };
   };
 
@@ -101,7 +103,7 @@
     ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = 3; ctx.stroke();
     // 헤더
     ctx.textBaseline = "middle"; ctx.textAlign = "center";
-    ctx.fillStyle = h.rgba(inkc, 0.55); ctx.font = h.sans(20, 500); h.spaced(ctx, "LIBRARY CARD", 0, T + 108, 6, "center");
+    ctx.fillStyle = h.rgba(inkc, 0.55); ctx.font = h.sans(20, 500); h.spaced(ctx, "카드로 도서관", 0, T + 108, 6, "center");
     ctx.fillStyle = inkc; ctx.font = h.serif(58, 700); ctx.textAlign = "center"; ctx.fillText("도서 대출카드", 0, T + 164);
     ctx.fillStyle = h.rgba(inkc, 0.5); ctx.font = h.sans(20, 500); ctx.textAlign = "right";
     ctx.fillText("NO. " + String(1000 + Math.floor(r() * 8999)), R - 56, T + 70);
@@ -109,7 +111,7 @@
     ctx.strokeStyle = h.rgba(P.accent, 0.6); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(L + 56, T + 230); ctx.lineTo(R - 56, T + 230); ctx.stroke();
 
     // 기록 항목
-    var rows = [["도서명", t("book", "책 제목")], ["저자", t("author", "저자 이름")], ["읽기 시작", t("startDate")], ["완독일", t("endDate")]];
+    var rows = [["도서명", t("book", "")], ["저자", t("author", "")], ["읽기 시작", t("startDate")], ["완독일", t("endDate")]];
     var hasPhoto = !!spec.photo, rowEnd = hasPhoto ? R - 56 - 220 : R - 56, vx = L + 210;
     for (i = 0; i < rows.length; i++) {
       var ry = T + 300 + i * 88;
@@ -134,7 +136,7 @@
     var s2 = 46, lines;
     for (;;) {
       ctx.font = h.disp(spec, s2, false);
-      lines = h.wrapLines(ctx, t("title", "한 줄 소감을 적어보세요"), cw - 112);
+      lines = h.wrapLines(ctx, t("title", ""), cw - 112);
       if (lines.length <= maxLines || s2 <= 24) break;
       s2 -= 2;
     }
@@ -151,7 +153,7 @@
     var stampTxt = t("stamp", "완독");
     var ss = fitOne(ctx, function (s) { return h.serif(s, 700); }, stampTxt, sr * 1.5, 66, 28);
     ctx.font = h.serif(ss, 700); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(stampTxt, 0, -6);
-    ctx.font = h.sans(19, 700); h.spaced(ctx, t("endDate", "").replace(/\s/g, "") || "READ", 0, 46, 2, "center");
+    ctx.font = h.sans(19, 700); h.spaced(ctx, t("endDate", "").replace(/\s/g, "") || "카드로", 0, 46, 2, "center");
     ctx.globalAlpha = 1;
     ctx.fillStyle = manila;
     for (i = 0; i < 130; i++) {
@@ -260,8 +262,8 @@
     var label = t("label");
     if (label) { ctx.fillStyle = P.soft; ctx.font = h.sans(23, 500); h.spaced(ctx, label, 0, -nh / 2 + 100, 5, "center"); }
     ctx.fillStyle = h.rgba(P.accent, 0.5); ctx.font = h.serif(130, 700); ctx.textAlign = "left"; ctx.fillText("\u201C", -nw / 2 + 120, -nh / 2 + 196);
-    var areaX = -nw / 2 + 136, areaW = nw - 136 - 80, areaTop = -nh / 2 + 232, areaH = nh - 232 - 190;
-    var fit = h.fitMain(ctx, spec, t("title", "마음에 남은 문장을 적어보세요"), areaW, areaH, 84, 34, false);
+    var areaX = -nw / 2 + 136, areaW = nw - 136 - 80, areaTop = -nh / 2 + 232, areaH = nh - 232 - 190 - (t("thought") ? 60 : 0);
+    var fit = h.fitMain(ctx, spec, t("title", ""), areaW, areaH, 84, 34, false);
     var y0 = areaTop + Math.max(0, (areaH - fit.h) * 0.28);
     ctx.strokeStyle = h.rgba(P.accent, 0.2); ctx.lineWidth = 1.6;
     for (i = 0; i <= fit.lines.length; i++) {
@@ -272,6 +274,7 @@
     h.drawBlock(ctx, fit, areaX, y0, "left");
     var sig = h.signature(t);
     if (sig) { ctx.fillStyle = P.soft; ctx.font = h.disp(spec, 32, false); ctx.textAlign = "left"; ctx.fillText(sig, -nw / 2 + 130, nh / 2 - 84); }
+    if (t("thought")) h.thought(ctx, spec, t("thought"), -nw / 2 + 130, nh / 2 - 146, spec.photo ? 420 : nw - 210, h.rgba(P.ink, 0.9), "left");
     ctx.restore();
     h.tape(ctx, ncx - 6, ncy - nh / 2 + 4, 250, 64, 0.04, P.accent, 0.58);
 
@@ -318,15 +321,16 @@
       ctx.fillStyle = "rgba(255,255,255,0.7)"; ctx.beginPath(); ctx.ellipse(dx - dw * 0.35, dy - dh * 0.4, dw * 0.2, dh * 0.18, 0, 0, PI * 2); ctx.fill();
     }
     ctx.textBaseline = "middle"; ctx.textAlign = "center";
-    ctx.fillStyle = h.rgba(light, 0.8); ctx.font = h.sans(26, 500); h.spaced(ctx, t("label", "RAINY DAY"), cx, 220, 7, "center");
-    ctx.fillStyle = h.rgba(light, 0.62); ctx.font = h.sans(26, 400); ctx.textAlign = "center"; ctx.fillText(t("weather"), cx, 274);
+    ctx.fillStyle = h.rgba(light, 0.8); ctx.font = h.sans(26, 500); h.spaced(ctx, t("label"), cx, 220, 7, "center");
+    ctx.fillStyle = h.rgba(light, 0.8); ctx.font = h.sans(26, 400); ctx.textAlign = "center"; ctx.fillText(t("weather"), cx, 274);
     ctx.strokeStyle = h.rgba(P.accent, 0.9); ctx.lineWidth = 3; h.handLine(ctx, cx - 44, 322, cx + 44, 322, r, 2);
-    var fit = h.fitMain(ctx, spec, t("title", "비 오는 날의 문장을 적어보세요"), W - 280, 520, 68, 34, false);
-    var y0 = 380 + (520 - fit.h) / 2;
+    var fit = h.fitMain(ctx, spec, t("title", ""), W - 280, t("thought") ? 440 : 520, 68, 34, false);
+    var y0 = 380 + ((t("thought") ? 440 : 520) - fit.h) / 2;
     h.shadowOn(ctx, 16, 3, 0.45);
     ctx.fillStyle = light; ctx.font = h.fontStr(spec.font, fit.px, false); h.drawBlock(ctx, fit, cx, y0, "center");
     var sig = h.signature(t);
     if (sig) { ctx.fillStyle = h.rgba(light, 0.7); ctx.font = h.disp(spec, 32, false); ctx.textAlign = "center"; ctx.fillText(sig, cx, y0 + fit.h + 70); }
+    if (t("thought")) h.thought(ctx, spec, t("thought"), cx, y0 + fit.h + 134, W - 240, h.rgba(light, 0.92), "center");
     h.shadowOff(ctx);
     // 우산
     var ux = cx, uy = H - 270, ur = 88, uc = h.mix(P.accent, light, 0.18);
@@ -369,16 +373,17 @@
     ctx.closePath(); ctx.fillStyle = h.mix(P.accent, "#FFF6DC", 0.7); ctx.fill(); ctx.restore();
 
     ctx.textBaseline = "middle"; ctx.textAlign = "left";
-    ctx.fillStyle = P.accent; ctx.font = h.sans(25, 500); h.spaced(ctx, t("label", "MIDNIGHT PAGE"), 110, 220, 6, "left");
+    ctx.fillStyle = P.accent; ctx.font = h.sans(25, 500); h.spaced(ctx, t("label"), 110, 220, 6, "left");
     ctx.fillStyle = h.rgba(light, 0.7); ctx.font = h.sans(28, 400); ctx.textAlign = "left"; ctx.fillText(t("time"), 110, 272);
-    var fit = h.fitMain(ctx, spec, t("title", "밤에 읽은 문장을 적어보세요"), W - 300, 460, 66, 34, false);
-    var y0t = 420 + (460 - fit.h) / 2;
+    var fit = h.fitMain(ctx, spec, t("title", ""), W - 300, t("thought") ? 390 : 460, 66, 34, false);
+    var y0t = 400 + ((t("thought") ? 390 : 460) - fit.h) / 2;
     h.shadowOn(ctx, 18, 0, 0.5);
     ctx.shadowColor = h.rgba(P.accent, 0.35);
     ctx.fillStyle = h.mix(light, "#FFF6DC", 0.4); ctx.font = h.fontStr(spec.font, fit.px, false); h.drawBlock(ctx, fit, cx, y0t, "center");
     h.shadowOff(ctx);
     var sig = h.signature(t);
-    if (sig) { ctx.fillStyle = h.rgba(light, 0.65); ctx.font = h.disp(spec, 31, false); ctx.textAlign = "center"; ctx.fillText(sig, cx, y0t + fit.h + 66); }
+    if (sig) { ctx.fillStyle = h.rgba(light, 0.8); ctx.font = h.disp(spec, 31, false); ctx.textAlign = "center"; ctx.fillText(sig, cx, y0t + fit.h + 66); }
+    if (t("thought")) h.thought(ctx, spec, t("thought"), cx, y0t + fit.h + 126, W - 240, h.rgba(light, 0.92), "center");
     // 스탠드 불빛 + 펼친 책
     var by = 1130;
     h.blob(ctx, cx, by - 40, 560, "#FFD58A", 0.34);
@@ -412,11 +417,11 @@
     h.paper(ctx, W, H, dark, 0.6);
     ctx.textBaseline = "middle";
     h.roundRectPath(ctx, 90, 94, 196, 50, 25); ctx.fillStyle = P.accent; ctx.fill();
-    ctx.fillStyle = onColor(P.accent); ctx.font = h.sans(22, 700); ctx.textAlign = "center"; h.spaced(ctx, "KEYWORDS", 188, 120, 4, "center");
+    ctx.fillStyle = onColor(P.accent); ctx.font = h.sans(22, 700); ctx.textAlign = "center"; h.spaced(ctx, "키워드", 188, 120, 4, "center");
     var hasPhoto = !!spec.photo, tw = hasPhoto ? 600 : W - 180;
-    var fit = h.fitMain(ctx, spec, t("book", "책 제목"), tw, 150, 70, 36, true);
+    var fit = h.fitMain(ctx, spec, t("book", ""), tw, 150, 70, 36, true);
     ctx.fillStyle = P.ink; ctx.font = h.fontStr(spec.font, fit.px, true); h.drawBlock(ctx, fit, 90, 176, "left");
-    ctx.fillStyle = P.soft; ctx.font = h.sans(30, 400); ctx.textAlign = "left"; ctx.fillText(t("author", "저자 이름"), 92, 176 + fit.h + 34);
+    ctx.fillStyle = P.soft; ctx.font = h.sans(30, 400); ctx.textAlign = "left"; ctx.fillText(t("author", ""), 92, 176 + fit.h + 34);
     if (hasPhoto) {
       h.coverFrame(ctx, spec, W - 90 - 210, 100, 210, 296, 0.04);
       h.tape(ctx, W - 195, 104, 110, 36, -0.08, P.accent, 0.5);
@@ -425,7 +430,7 @@
     }
     var cy0 = 430, chh = 222, gap = 26;
     for (i = 0; i < 3; i++) {
-      var cy = cy0 + i * (chh + gap), k = t("k" + (i + 1), "키워드"), d = t("d" + (i + 1));
+      var cy = cy0 + i * (chh + gap), k = t("k" + (i + 1)), d = t("d" + (i + 1));
       ctx.save();
       h.shadowOn(ctx, 22, 8, 0.12);
       h.roundRectPath(ctx, 70, cy, W - 140, chh, 26); ctx.fillStyle = cardBg; ctx.fill(); h.shadowOff(ctx);
@@ -470,15 +475,15 @@
     ctx.fillStyle = P.accent; ctx.font = h.sans(24, 700); ctx.textAlign = "center";
     var hasPhoto = !!spec.photo;
     var tx = hasPhoto ? 300 : cx, ta = hasPhoto ? "left" : "center", tw = hasPhoto ? 690 : W - 200;
-    h.spaced(ctx, "READING PROGRESS", tx, 112, 5, ta);
-    var fit = h.fitMain(ctx, spec, t("book", "책 제목"), tw, 120, 60, 34, true);
+    h.spaced(ctx, "독서 진행률", tx, 112, 5, ta);
+    var fit = h.fitMain(ctx, spec, t("book", ""), tw, 120, 60, 34, true);
     ctx.fillStyle = P.ink; ctx.font = h.fontStr(spec.font, fit.px, true); h.drawBlock(ctx, fit, tx, 150, ta);
-    ctx.fillStyle = P.soft; ctx.font = h.sans(28, 400); ctx.textAlign = ta; ctx.fillText(t("author", "저자 이름"), tx, 150 + fit.h + 34);
+    ctx.fillStyle = P.soft; ctx.font = h.sans(28, 400); ctx.textAlign = ta; ctx.fillText(t("author", ""), tx, 150 + fit.h + 34);
     if (hasPhoto) h.coverFrame(ctx, spec, 90, 92, 170, 240, -0.03);
 
     var ringY = 690, RR = 250, LW = 64;
     var pr = parseFloat(t("percent")), pr2 = parseFloat(t("pagesRead")), pt = parseFloat(t("pagesTotal"));
-    var pct = isNaN(pr) ? (pt > 0 && !isNaN(pr2) ? pr2 / pt * 100 : 0) : pr;
+    var pct = pt > 0 && !isNaN(pr2) ? pr2 / pt * 100 : isNaN(pr) ? 0 : pr;
     pct = h.clamp(pct, 0, 100);
     for (i = 0; i < 40; i++) {
       var a = i / 40 * PI * 2 - PI / 2, big = i % 4 === 0;
@@ -534,7 +539,7 @@
     ctx.textBaseline = "middle"; ctx.textAlign = "center";
     var ts = fitOne(ctx, function (s) { return h.disp(spec, s, true); }, title, W - 200, 100, 50);
     ctx.fillStyle = P.ink; ctx.font = h.disp(spec, ts, true); ctx.fillText(title, cx, 190);
-    var pill = "이번 달 " + raw.length + "권";
+    var pill = (t("pill") || "이번 달") + " " + raw.length + "권";
     ctx.font = h.sans(27, 700); var pw = ctx.measureText(pill).width + 60;
     h.roundRectPath(ctx, cx - pw / 2, 262, pw, 52, 26); ctx.fillStyle = P.accent; ctx.fill();
     ctx.fillStyle = onColor(P.accent); ctx.fillText(pill, cx, 289);
@@ -586,7 +591,7 @@
     [-0.9, -0.45, 0, 0.45, 0.9].forEach(function (a, k) { h.leaf(ctx, potX, p1 - 84, 74 - Math.abs(a) * 14, 20, -PI / 2 + a, lc, 0.95 - k * 0.02); });
     if (s2.length === 0) {
       ctx.fillStyle = h.rgba(P.ink, 0.35); ctx.font = h.disp(spec, 34, false); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("다음 달의 책이 꽂힐 자리", cx, p2 - 150);
+      ctx.fillText("다음 책이 꽂힐 자리", cx, p2 - 150);
     }
     var sx = W - ux - 26 - 270, sy = p2;
     [["#59687F", 250, 40], ["#D98F7A", 226, 38], ["#E0B25B", 206, 36]].forEach(function (b) {

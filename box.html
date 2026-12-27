@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>내 카드함 | 카드로</title>
+<meta name="description" content="이 브라우저에서 만든 독서 카드를 모아 보고, 이어서 고치고, 한 달과 한 해 결산 카드로 묶는 화면이에요.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://cadro-self.vercel.app/box.html">
+<meta name="theme-color" content="#FAF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="카드로">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 카드함 | 카드로">
+<meta property="og:description" content="이 브라우저에서 만든 독서 카드를 모아 보고, 이어서 고치고, 한 달과 한 해 결산 카드로 묶는 화면이에요.">
+<meta property="og:url" content="https://cadro-self.vercel.app/box.html">
+<meta property="og:image" content="https://cadro-self.vercel.app/assets/images/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="내 카드함 | 카드로">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="카드로 새 글·템플릿" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=eff780f6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<meta name="naver-site-verification" content="142438a037f4c0785fc2566a6c79eb51b4c4f6fc" />
+</head>
+<body class="has-bottom">
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a href="./" class="brand">카드로 <span class="stamp">CARD·RO</span></a>
+    <nav class="main-nav" aria-label="주요 메뉴"><a href="./">갤러리</a><a href="make.html">만들기</a><a href="box.html" aria-current=page>내 카드</a><a href="articles/">가이드</a><a href="about.html">소개</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="static-page"><div class="wrap"><h1 class="serif">내 카드함</h1><p class="lead">저장한 카드가 여기에 모여요. 카드는 이 기기의 이 브라우저에만 남아요.</p>
+<p class="hint" id="boxMsg" role="status"></p>
+<div class="empty" id="boxEmpty"><p>아직 저장한 카드가 없어요.<br>첫 카드를 만들면 여기에 담겨요.</p><a class="btn" href="make.html">첫 카드 만들기</a></div>
+<div id="boxTools" hidden><div class="box-head"><b id="boxCount"></b><input type="search" id="boxQ" placeholder="책 제목이나 글로 찾기" aria-label="카드 찾기"></div>
+<div class="recap" id="recap"><div><b>결산 카드 자동으로 만들기</b><p class="hint">카드에 적은 책 제목을 모아 책장과 결산 카드를 채워요.</p></div><select id="recapMonth" aria-label="결산할 달"></select><button type="button" class="mini-btn strong" id="recapGo">이달 결산</button><button type="button" class="mini-btn" id="yearGo">그해 결산</button></div></div>
+<div class="box-grid" id="boxGrid"></div>
+<div class="backup"><h2 class="serif">다른 기기로 옮기기</h2><p class="hint">브라우저 기록을 지우면 카드함도 함께 사라져요. 가끔 저장 파일을 받아 두면 안전해요.</p><div class="btn-row"><button type="button" class="mini-btn" id="backup">저장 파일 받기</button><label class="mini-btn" for="restore">저장 파일 불러오기</label><input type="file" id="restore" class="sr-only" accept="application/json,.json"></div></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-collections" aria-label="템플릿 모아보기"><span>템플릿 모아보기</span><a href="collections/before-reading.html">읽기 전</a><a href="collections/during-reading.html">읽는 중</a><a href="collections/after-reading.html">읽고 나서</a><a href="collections/season-photo.html">계절·사진</a><a href="collections/minimal.html">미니멀</a><a href="collections/sentimental.html">감성</a><a href="collections/infographic.html">인포그래픽</a><a href="collections/story.html">스토리 9:16</a></nav>
+    <div class="foot-links"><a href="articles/">독서 가이드</a><a href="challenge.html">7일 챌린지</a><a href="worksheet.html">인쇄용 활동지</a><a href="about.html">사이트 소개</a><a href="contact.html">문의하기</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></div>
+    <div class="foot-meta">© 2026 카드로(cardro). 독서 카드뉴스 템플릿 아카이브.</div>
+  </div>
+</footer>
+<nav class="bottom-nav" aria-label="빠른 메뉴"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/></svg>홈</a><a href="make.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>만들기</a><a href="box.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM7 4h10"/></svg>내 카드</a><a href="articles/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5zM8 12h8M8 16h8"/></svg>가이드</a></nav>
+<script src="assets/js/engine.js?v=fa25eb34" defer></script>
+<script src="assets/js/designs.js?v=ec417d59" defer></script>
+<script src="assets/js/designs-basic.js?v=7c833434" defer></script>
+<script src="assets/js/designs-more.js?v=faab204d" defer></script>
+<script src="assets/js/catalog.js?v=e3ba615f" defer></script>
+<script src="assets/js/store.js?v=3e1b209e" defer></script>
+<script src="assets/js/box.js?v=1bd7e428" defer></script>
+<script src="assets/js/app.js?v=888d49c2" defer></script>
+</body>
+</html>
